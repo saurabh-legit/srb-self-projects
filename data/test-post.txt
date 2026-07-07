@@ -1,0 +1,3 @@
+Testing my LinkedIn automation setup.
+
+This post was created through a controlled Playwright workflow.
