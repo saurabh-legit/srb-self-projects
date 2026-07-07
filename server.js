@@ -1,9 +1,11 @@
 const express = require("express");
 const fs = require("fs");
+const path = require("path");
 const { exec } = require("child_process");
 
 const app = express();
 const PORT = 3001;
+const POST_INPUT_PATH = path.join(__dirname, "data", "post.json");
 
 app.use(express.json({ limit: "2mb" }));
 
@@ -17,7 +19,7 @@ app.post("/publish-linkedin", (req, res) => {
   console.log("Body:", req.body);
 
   const { text } = req.body || {};
-const dryRun = req.body?.dryRun === false || req.body?.dryRun === "false" ? false : true;
+  const dryRun = req.body?.dryRun === false || req.body?.dryRun === "false" ? false : true;
 
   if (!text || text.trim().length === 0) {
     console.log("Rejected: empty post text");
@@ -30,7 +32,7 @@ const dryRun = req.body?.dryRun === false || req.body?.dryRun === "false" ? fals
   const payload = { text, dryRun };
 
   fs.writeFileSync(
-    "/Users/saurabhsingh/linkedin-auto-posting/data/post.json",
+    POST_INPUT_PATH,
     JSON.stringify(payload, null, 2),
     "utf8"
   );
@@ -40,7 +42,8 @@ const dryRun = req.body?.dryRun === false || req.body?.dryRun === "false" ? fals
   console.log("Text length:", text.length);
 
   exec(
-    "cd /Users/saurabhsingh/linkedin-auto-posting && node post.js",
+    "node post.js",
+    { cwd: __dirname },
     (error, stdout, stderr) => {
       console.log("post.js finished");
       console.log("STDOUT:", stdout);

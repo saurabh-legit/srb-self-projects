@@ -3,3 +3,13 @@ node_modules/
 linkedin-session/
 .env
 .env.*
+*.log
+*.pem
+*.key
+*.p12
+.npmrc
+.netrc
+.ssh/
+.aws/
+secrets.*
+credentials.*
